@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Doodle Cats</title>
+<meta name="description" content="A tiny scrapbook of silly doodle cats." />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Doodle Cats!!</h1>
+    <p class="subtitle">little silly cats, collected here&nbsp;♡</p>
+  </header>
+
+  <main id="grid" class="grid" aria-label="Doodle cat gallery"></main>
+
+  <!-- Focused view -->
+  <div id="overlay" class="overlay" hidden>
+    <div class="backdrop"></div>
+
+    <button class="close-btn" id="closeBtn" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="focused-stage">
+      <img id="focusedImg" class="focused-img" alt="" />
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn like-btn" id="likeBtn" aria-pressed="false" aria-label="Like this doodle">
+        <svg class="heart" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 20.3s-7.6-4.7-10.2-9.2C.4 8.1 1.6 4.7 4.8 3.7 7 3 9.3 3.9 12 6.7c2.7-2.8 5-3.7 7.2-3 3.2 1 4.4 4.4 3 7.4C19.6 15.6 12 20.3 12 20.3z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span class="ctrl-label">Like</span>
+      </button>
+
+      <a class="ctrl-btn download-btn" id="downloadBtn" download aria-label="Download this doodle">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="ctrl-label">Download</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- FLIP animation clone -->
+  <img id="flipClone" class="flip-clone" alt="" hidden />
+
+  <script src="js/script.js"></script>
+</body>
+</html>

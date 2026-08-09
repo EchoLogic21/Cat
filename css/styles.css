@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap');
+
+:root {
+  --bg: #FBF8F2;
+  --ink: #2C2A26;
+  --ink-soft: #8A8478;
+  --line: #ECE6D9;
+  --accent: #E38B7B;   /* warm coral, used only for the like heart */
+  --paper: #FFFFFF;
+  --radius: 14px;
+  --gap: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 48px 20px 28px;
+}
+
+.site-header h1 {
+  font-family: 'Fredoka', -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 5vw, 38px);
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  columns: 2;
+  column-gap: var(--gap);
+  padding: 0 var(--gap) 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .grid { columns: 3; column-gap: 12px; padding: 0 12px 70px; }
+}
+
+@media (min-width: 900px) {
+  .grid { columns: 4; column-gap: 14px; padding: 0 14px 80px; }
+}
+
+@media (min-width: 1200px) {
+  .grid { columns: 5; }
+}
+
+@media (min-width: 1600px) {
+  .grid { columns: 6; }
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin: 0 0 var(--gap);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  box-shadow: 0 1px 2px rgba(44, 42, 38, 0.05);
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .tile { margin-bottom: 12px; }
+}
+@media (min-width: 900px) {
+  .tile { margin-bottom: 14px; }
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s var(--ease);
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(44, 42, 38, 0.10);
+  }
+  .tile:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.tile:active { transform: scale(0.97); }
+
+.tile.is-dimmed {
+  opacity: 0.18;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+.tile.is-source img {
+  opacity: 0;
+}
+
+/* ---------- Overlay / focused view ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay[hidden] { display: none; }
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 248, 242, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.overlay.is-open .backdrop { opacity: 1; }
+
+.focused-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 24px 120px;
+}
+
+.focused-img {
+  max-width: min(88vw, 560px);
+  max-height: 100%;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(44, 42, 38, 0.18);
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.35s var(--ease) 0.05s, transform 0.35s var(--ease) 0.05s;
+}
+
+.overlay.is-settled .focused-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.close-btn {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  z-index: 51;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(44, 42, 38, 0.12);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s var(--ease) 0.15s, transform 0.3s var(--ease) 0.15s;
+}
+
+.overlay.is-settled .close-btn { opacity: 1; transform: translateY(0); }
+
+.controls {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  display: flex;
+  gap: 10px;
+  z-index: 51;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease) 0.15s, transform 0.3s var(--ease) 0.15s;
+}
+
+.overlay.is-settled .controls { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(44, 42, 38, 0.10);
+  transition: transform 0.15s var(--ease);
+}
+
+.ctrl-btn:active { transform: scale(0.94); }
+
+.like-btn .heart { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.like-btn.is-liked {
+  color: var(--accent);
+}
+
+.like-btn.is-liked .heart {
+  fill: var(--accent);
+  transform: scale(1.15);
+}
+
+.like-btn.bump .heart {
+  animation: heartBump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes heartBump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  100% { transform: scale(1.15); }
+}
+
+/* ---------- FLIP clone ---------- */
+
+.flip-clone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  border-radius: 18px;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 20px 60px rgba(44, 42, 38, 0.18);
+  transition: transform 0.55s var(--ease), border-radius 0.55s var(--ease);
+  transform-origin: top left;
+  will-change: transform;
+}
+
+.flip-clone[hidden] { display: none; }
